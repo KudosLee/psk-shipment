@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <title>출하 현황 조회</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <style>
     *{box-sizing:border-box}
 
@@ -336,6 +338,14 @@
     .scope-btn{border:1px solid #111827;background:#111827;color:#fff;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:800;cursor:pointer}
     .scope-msg{font-size:12px;font-weight:700;min-height:18px;margin-top:8px;color:#b91c1c}
     .scope-list-text{max-width:280px;white-space:normal;line-height:1.45}
+    .rule-section{margin-top:18px;padding-top:14px;border-top:1px solid #e5e7eb}
+    .rule-title{font-size:14px;font-weight:800;color:#111827;margin-bottom:4px}
+    .rule-desc{font-size:12px;color:#64748b;line-height:1.5;margin-bottom:10px}
+    .rule-form{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .rule-select{height:36px;border:1px solid #d1d5db;border-radius:8px;padding:0 10px;font-size:13px;background:#fff;min-width:140px}
+    .rule-list{display:grid;gap:6px;margin-top:10px}
+    .rule-item{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #e5e7eb;border-radius:8px;padding:8px 10px;background:#fff;font-size:13px}
+    .rule-empty{font-size:12px;color:#64748b}
     .password-change-wrap{display:grid;gap:14px}
     .password-change-desc{font-size:12px;font-weight:700;color:#6b7280;line-height:1.45}
     .password-change-form{display:grid;gap:10px;border:1px solid #e5e7eb;background:#fff;border-radius:14px;padding:14px}
@@ -480,6 +490,225 @@
       .cal-depart-counts{gap:5px}
       .cal-depart-chip{font-size:10px}
       .cal-depart-dot{width:7px;height:7px}
+    }
+
+    @media(max-width:640px){#themeToggleBtn{display:none}}
+  </style>
+  <style id="themeNewStyles" media="not all">
+    /* ================================================================
+       A안 디자인 (업무 도구형) — 2026-12 리뉴얼
+       기존 스타일 위에 덮어쓰는 블록입니다. 이 블록을 지우면 이전 모양으로 돌아갑니다.
+       ================================================================ */
+    body{font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#fff;color:#18181b;-webkit-font-smoothing:antialiased}
+    .app,.app-shell{background:#fff}
+    .app *{font-weight:400;box-shadow:none !important}
+    .app h1,.app h2,.app h3,.app strong,.app b,.title,.auth-title,.modal-title,.list-day-title,.calendar-title,.day-panel-title,.cal-day,.snapshot-title,.snapshot-date-title,.snapshot-card-title,.wo-history-page-title,.wo-history-title,.notice-card-title,.public-notice-title,.notify-title,.admin-ip-group-title,.summary-value,.row-a-time,.row-a-model,.report-card-time,.report-card-wo,.mobile-report-date,.report-corp-summary>span:first-child,.report-depart-summary>span:first-child,.tab.active,.layout-toggle-btn.active,.auth-btn,.scope-btn,.notify-btn,.admin-user-btn,.notice-btn,.password-change-btn,.wo-history-btn,.snapshot-btn,.wo-history-kpi-value,.wo-history-card-main,.report-table td.col-date.merged{font-weight:600}
+    .app th,.field-value,.day-card-title,.report-card-model,.report-card-value,.public-notice-item-title,.user-menu-item,.filter-block-title,.row-a-changed,.summary-label{font-weight:500}
+    .app button,.app input,.app select,.app textarea{border-radius:6px}
+    .app .user-menu-panel{border:1px solid #e4e4e7;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.08) !important}
+
+    /* 상단 */
+    .header{background:#fff;border-bottom:1px solid #ececef;padding:14px 24px 12px}
+    .title{font-size:18px;letter-spacing:-.01em;color:#18181b}
+    .subtitle{font-size:13px;color:#71717a}
+    .user-menu-toggle,.logout-btn,.page-meta-toggle{border:1px solid #e4e4e7;background:#fff;color:#3f3f46;font-size:13px;padding:6px 12px}
+    .user-menu-item{font-size:14px;color:#18181b}
+    .user-menu-group-title{font-size:12px;color:#a1a1aa;letter-spacing:0}
+    .page-meta-chip,.user-chip{border-radius:6px;background:#fafafa;color:#52525b;font-size:12px}
+
+    /* 보기 탭 + 필터 */
+    .controls{padding:0 24px;gap:0;border-bottom:1px solid #ececef}
+    .top-layout{align-items:center;gap:16px}
+    .top-left-area{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
+    .top-right-area{align-content:center}
+    #viewTabs{gap:22px;flex-wrap:nowrap;overflow-x:auto;padding:0;scrollbar-width:none}
+    #viewTabs::-webkit-scrollbar{display:none}
+    .app #viewTabs .tab{border:0;background:none;border-radius:0;padding:13px 0 11px;font-size:14px;color:#71717a;border-bottom:2px solid transparent}
+    .app #viewTabs .tab.active{color:#18181b;background:none;border-bottom-color:#18181b}
+    .filter-toggle-btn{border:1px solid #e4e4e7;background:#fff;color:#3f3f46;font-size:13px;padding:6px 12px}
+    .summary-card{border:0;background:none;padding:0;gap:8px}
+    .summary-label{font-size:13px;color:#71717a}
+    .summary-value{font-size:15px;color:#18181b}
+    .advanced-filters{padding:14px 0 16px;border-top:1px solid #ececef;gap:12px}
+    .filter-block-title{font-size:12px;color:#71717a}
+    .advanced-filters .tabs{gap:6px}
+    .app .advanced-filters .tab{border:1px solid #e4e4e7;background:#fff;color:#3f3f46;font-size:13px;padding:6px 12px}
+    .app .advanced-filters .tab.active{background:#18181b;border-color:#18181b;color:#fff}
+    .search,.date-input{border:1px solid #e4e4e7;font-size:14px;padding:9px 12px}
+    .date-reset{border:1px solid #e4e4e7;font-size:13px}
+
+    /* 공통 영역 */
+    .list,.report,.snapshot,.wo-history-view{padding:16px 24px 40px}
+    .loading,.empty{border:1px solid #ececef;border-radius:8px;color:#71717a;font-size:14px}
+
+    /* 일일 출하일정 */
+    .list{max-width:1008px}
+    .list-day-nav{background:#fff;border:0;border-bottom:1px solid #18181b;border-radius:0;padding:2px 0 12px;margin-bottom:0}
+    .list-day-title{font-size:18px}
+    .list-day-sub{font-size:13px;color:#71717a;margin-top:2px}
+    .app .list-day-btn{width:36px;height:36px;border:1px solid #e4e4e7;font-size:16px;color:#3f3f46}
+    .item{border:0;border-bottom:1px solid #f1f1f3;border-radius:0;margin:0;background:#fff}
+    .item-head{padding:14px 0;background:#fff}
+    .row-a{display:flex;align-items:flex-start;gap:16px}
+    .row-a-time{width:46px;flex:none;font-size:15px;font-variant-numeric:tabular-nums;color:#18181b;padding-top:1px}
+    .row-a-main{flex:1;min-width:0}
+    .row-a-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:#71717a}
+    .row-a-changed{color:#b4231b}
+    .row-a-model{font-size:15px;color:#18181b;margin-top:2px;line-height:1.4;word-break:break-word}
+    .row-a-route{font-size:13px;color:#52525b;margin-top:4px;line-height:1.45;word-break:break-word}
+    .row-a-type{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap;padding-top:1px}
+    .row-a-type::before,.type-dot::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+    .tone-transfer2{color:#1d7a4a}.tone-transfer1{color:#0e7490}.tone-air{color:#b35c00}.tone-sea{color:#2457d6}.tone-domestic{color:#52525b}.tone-etc{color:#71717a}
+    .item .arrow{font-size:0;width:16px;height:16px;margin-top:2px;color:#a1a1aa}
+    .detail{border-top:1px solid #f1f1f3;background:#fafafa;padding:14px 16px 16px 78px}
+    .field-label{font-size:12px;color:#71717a}
+    .field-value{font-size:14px;color:#18181b}
+
+    /* 캘린더 */
+    .calendar-toolbar{padding:16px 24px 10px;justify-content:flex-start;gap:8px}
+    .calendar-title{font-size:18px;margin:0 6px}
+    .app .nav-btn{width:32px;height:32px;padding:0;border:1px solid #e4e4e7;font-size:14px;color:#3f3f46}
+    .calendar-wrap{padding:0 24px 40px;gap:28px}
+    .calendar{gap:14px}
+    .calendar-legend{font-size:12px;color:#52525b;gap:14px}
+    .cal-week-grid{gap:0;border-left:1px solid #e4e4e7;border-top:1px solid #e4e4e7}
+    .cal-weekday{background:#fafafa;border-radius:0;border-right:1px solid #e4e4e7;border-bottom:1px solid #e4e4e7;color:#71717a;font-size:12px;text-align:left;padding:8px 10px}
+    .cal-cell,.cal-cell.empty{border:0;border-right:1px solid #e4e4e7;border-bottom:1px solid #e4e4e7;border-radius:0;min-height:96px;background:#fff}
+    .cal-cell.empty{background:#fafafa}
+    .cal-cell.selected{border:0;border-right:1px solid #e4e4e7;border-bottom:1px solid #e4e4e7;background:#f4f6fd;outline:2px solid #18181b;outline-offset:-2px}
+    .cal-count{color:#18181b;font-size:12px}
+    .calendar-day-panel{border:0;border-left:1px solid #ececef;border-radius:0;padding:2px 0 0 24px;top:16px}
+    .day-panel-title{font-size:16px}
+    .day-card{background:#fff;border:0;border-top:1px solid #f1f1f3;border-radius:0;padding:11px 0}
+    .day-card.alert{background:#fdf3f2;padding-left:8px}
+    .day-card-sub{font-size:12px;color:#71717a}
+
+    /* 요약 */
+    .report{gap:14px}
+    .report-toolbar-btn{border:1px solid #e4e4e7;background:#fff;font-size:13px;padding:7px 12px;color:#3f3f46}
+    .report-toolbar-note{font-size:12px;color:#71717a}
+    .layout-toggle{border:1px solid #e4e4e7;border-radius:6px}
+    .app .layout-toggle-btn{border-radius:0;font-size:13px;padding:7px 14px;color:#71717a}
+    .app .layout-toggle-btn+.layout-toggle-btn{border-left:1px solid #e4e4e7}
+    .app .layout-toggle-btn.active{background:#f4f4f5;color:#18181b}
+    .report-corp-summary,.report-depart-summary{justify-content:flex-start;gap:10px;background:none;border:0;border-radius:0;color:#18181b}
+    .report-corp-summary{border-bottom:1px solid #18181b;padding:10px 0;font-size:15px}
+    .report-depart-summary{padding:12px 0 8px;font-size:14px}
+    .report-corp-summary>span:last-of-type,.report-depart-summary>span:last-of-type{font-size:13px;color:#71717a}
+    .report-corp-summary::after,.report-depart-summary::after{margin-left:auto;color:#a1a1aa}
+    .report-corp-content{padding-top:2px;gap:6px}
+    .report-table{font-size:13px;font-variant-numeric:tabular-nums}
+    .report-table th,.report-table td{border:0;border-bottom:1px solid #f1f1f3;padding:9px 12px 9px 0}
+    .report-table th{background:#fff;color:#71717a;font-size:12px;border-bottom:1px solid #e4e4e7}
+    .report-table td.col-date.merged{background:#fff;vertical-align:top}
+    .report-table td.col-inv.has-inv{background:none;color:#1d7a4a;font-weight:600}
+    .report-table tr.row-alert td{background:#fdf3f2}
+    .report-table tr.row-alert td.col-date.merged{background:#fff}
+    .report-table td.col-type{white-space:nowrap}
+    .type-dot{display:inline-flex;align-items:center;gap:6px}
+    .mobile-report-date{background:none;border:0;border-bottom:1px solid #e4e4e7;border-radius:0;padding:8px 0;font-size:13px}
+    .app .mobile-report-row{border:0;border-bottom:1px solid #f1f1f3;border-radius:0;padding:12px 0}
+    .app .mobile-report-row.alert,.app .mobile-report-row.report-card.alert{background:#fdf3f2;padding-left:8px}
+    .mobile-report-transfer{background:none !important;padding:0;min-width:0;font-size:12px;border-radius:0}
+    .mobile-report-transfer::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:6px}
+    .mobile-report-transfer.transfer2{color:#1d7a4a}.mobile-report-transfer.transfer1{color:#0e7490}.mobile-report-transfer.normal{color:#52525b}
+    .report-card-fields{border-top:0;padding-top:4px;gap:4px 10px}
+    .report-card-label{color:#71717a}
+    .report-card-value.has-inv{color:#1d7a4a}
+
+    /* 팝업 */
+    .modal-backdrop{background:rgba(24,24,27,.45)}
+    .modal-content{border-radius:10px;border:1px solid #e4e4e7}
+    .modal-head{padding:14px 20px;border-bottom:1px solid #ececef}
+    .modal-title{font-size:16px}
+    .app .modal-close{width:36px;height:36px;border:1px solid #e4e4e7;font-size:20px;color:#52525b}
+    .modal-body{background:#fff;padding:16px 20px}
+    .notify-section,.notice-admin-form,.admin-user-form,.password-change-form,.wo-history-panel,.snapshot-toolbar,.snapshot-card,.wo-history-card,.wo-history-kpi,.admin-ip-group,.admin-user-table-wrap,.notify-log-table-wrap,.notice-card,.notify-email-item,.snapshot-current-banner{border-radius:8px;border-color:#ececef}
+    .scope-chip,.notify-chip{border-radius:6px;border-color:#e4e4e7}
+    .admin-user-badge,.wo-history-badge{border-radius:4px}
+    .admin-user-table th,.admin-ip-table th,.notify-log-table th{background:#fafafa;color:#71717a}
+
+    /* 로그인 */
+    .auth-wrap{padding:56px 20px;gap:28px}
+    .auth-card{border:0;padding:0;max-width:380px;background:none}
+    .auth-title{font-size:24px;letter-spacing:-.01em}
+    .auth-subtitle{font-size:14px;color:#71717a}
+    .auth-label{font-size:13px;color:#52525b}
+    .auth-input{border:1px solid #d4d4d8;height:44px;font-size:15px}
+    .auth-btn{height:46px;background:#18181b;font-size:15px}
+    .public-notice-card{max-width:380px;border:0;border-top:1px solid #ececef;border-radius:0;padding:18px 0 0;background:none}
+    .public-notice-more{border:0;color:#2457d6;padding:0;background:none;font-size:13px}
+    .public-notice-item{background:none;border:0;border-bottom:1px solid #f1f1f3;border-radius:0;padding:12px 0}
+    .public-notice-item-meta{font-size:12px;color:#71717a}
+    .public-notice-item-body{font-size:13px;color:#52525b}
+
+    @media(max-width:1024px){
+      .calendar-day-panel{border-left:0;border-top:1px solid #ececef;padding:16px 0 0}
+    }
+    @media(max-width:768px){
+      .header{padding:12px 16px 10px}
+      .controls{padding:0 16px}
+      .list,.report,.snapshot,.wo-history-view{padding:12px 16px 32px}
+      .calendar-toolbar{padding:14px 16px 8px}
+      .calendar-wrap{padding:0 16px 32px}
+      .report-corp-title{padding:0}
+      .report-table th,.report-table td{font-size:12px;padding:8px 10px 8px 0}
+      .detail{padding:12px 0 14px}
+      .row-a{gap:12px}
+      .row-a-time{width:44px}
+      .modal-content,.modal-content.wide{border:0;border-radius:0}
+    }
+    @media(max-width:460px){
+      .detail-grid{gap:8px}
+      .field{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;align-items:baseline}
+      .field-label{margin:0}
+      .subtitle{display:none}
+    }
+  
+    /* ---- 가독성 보강: 회색 바탕 + 흰 카드, 진한 글씨, 한 단계 큰 글자 ---- */
+    body,.app,.app-shell{background:#f3f4f6}
+    .header,.controls{background:#fff}
+    .controls{border-bottom-color:#e4e4e7}
+    .app #viewTabs .tab{color:#52525b;font-size:15px}
+    .subtitle,.summary-label,.list-day-sub,.filter-block-title,.report-toolbar-note,.day-card-sub,.field-label,.report-card-label,.public-notice-item-meta{color:#52525b}
+    .row-a-meta{color:#52525b;font-size:13px}
+    .row-a-route{color:#3f3f46;font-size:14px}
+    .row-a-time,.row-a-model{font-size:16px}
+    .row-a-type{font-size:14px;font-weight:600}
+    .list-day-nav{background:transparent;border-bottom:0;padding:0 0 12px}
+    .list-day-title{font-size:19px}
+    .app .list-day-btn{background:#fff;border-color:#d4d4d8}
+    .item{background:#fff;border:1px solid #e4e4e7;border-radius:8px;margin:0 0 8px;overflow:hidden}
+    .item-head{padding:14px 16px}
+    .detail{background:#fafafa;border-top:1px solid #e4e4e7;padding:14px 16px 16px 78px}
+    .field-label{font-size:13px}
+    .field-value{font-size:15px}
+    .loading,.empty{background:#fff;border-color:#e4e4e7}
+    .report-corp-group,.report-depart-group{min-width:0}
+    .report-corp-summary{border-bottom-color:#a1a1aa}
+    .report-depart-content{background:#fff;border:1px solid #e4e4e7;border-radius:8px;padding:4px 14px 6px}
+    .report-table{font-size:14px}
+    .report-table th{font-size:13px;color:#52525b;background:#fff}
+    .report-table th,.report-table td{border-bottom-color:#ececef}
+    .report-table td{color:#18181b}
+    .type-dot{font-weight:600}
+    .report.layout-card .report-depart-content{padding:4px 14px 10px}
+    .calendar-day-panel{background:#fff;border:1px solid #e4e4e7;border-radius:8px;padding:14px 16px}
+    .cal-week-grid,.cal-weekday,.cal-cell,.cal-cell.empty{border-color:#d4d4d8}
+    .cal-weekday{background:#f4f4f5;color:#3f3f46}
+    .cal-cell.empty{background:#f4f4f5}
+    .day-card-title{font-size:14px}
+    .auth-wrap{background:#f3f4f6}
+    .auth-card{background:#fff;border:1px solid #e4e4e7;border-radius:8px;padding:24px}
+    .public-notice-card{background:#fff;border:1px solid #e4e4e7;border-radius:8px;padding:16px 20px}
+    @media(max-width:1024px){
+      .calendar-day-panel{border:1px solid #e4e4e7;padding:14px 16px}
+    }
+    @media(max-width:768px){
+      .item-head{padding:14px 14px}
+      .detail{padding:12px 14px 14px}
+      .report-depart-content{padding:2px 10px 6px}
+      .report-table th,.report-table td{font-size:13px}
     }
   </style>
 </head>
@@ -725,6 +954,23 @@
     let pageMeta = { updatedAt: "-", itemCount: 0, mode: "current" };
     let currentUser = null;
     let displayColumns = null; // null = 전체 표시, 배열 = 선택한 항목 key 목록
+    const UI_THEME_STORAGE_KEY = "PSK_UI_THEME";
+    let uiTheme = (() => {
+      try { return localStorage.getItem(UI_THEME_STORAGE_KEY) === "new" ? "new" : "old"; } catch (e) { return "old"; }
+    })();
+    const isNewTheme = () => uiTheme === "new";
+    function applyUiTheme() {
+      const el = document.getElementById("themeNewStyles");
+      if (el) el.media = isNewTheme() ? "all" : "not all";
+      if (isNewTheme() && !document.getElementById("themeNewFont")) {
+        const link = document.createElement("link");
+        link.id = "themeNewFont";
+        link.rel = "stylesheet";
+        link.href = "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&display=swap";
+        document.head.appendChild(link);
+      }
+    }
+    applyUiTheme();
     const REPORT_LAYOUT_STORAGE_KEY = "PSK_REPORT_LAYOUT";
     let reportLayout = (() => {
       try { return localStorage.getItem(REPORT_LAYOUT_STORAGE_KEY) === "card" ? "card" : "table"; } catch (e) { return "table"; }
@@ -1340,6 +1586,18 @@
     const renderModeTabs = () => renderTabs(modeTabs, modeOptions, "mode", v => state.mode = v);
     const renderFilterTabs = () => renderTabs(filterTabs, getFilterOptions(), "filter", v => state.filter = v);
 
+    // 실제 출발지: 조립업체는 업체명, 그 외는 출발지 칸 (기타 분류의 '위치' 칸은 쓰지 않음)
+    function getOriginText(item) {
+      if (item.depart === "조립업체") return item.vendorName || item.depart || "-";
+      return item.depart || "-";
+    }
+
+    // 기타 분류의 '위치' 칸 값이 출발지와 다를 때만 따로 보여줌
+    function getLocationNote(item) {
+      const loc = String(item.locationText || "").trim();
+      return item.category === "기타" && loc && loc !== getOriginText(item) ? loc : "";
+    }
+
     function getWorkLocationText(item) {
       const isEtc = item.category === "기타";
       if (item.depart === "조립업체") return item.vendorName || item.depart || "-";
@@ -1372,9 +1630,10 @@
       return getTransferLabel(item) || item.shipMode || '기타';
     }
 
-    function renderItemSummary(item) {
+    function renderItemSummaryOld(item) {
       const corpLabel = item.corp === "PSK Holdings" ? "PSKH" : "PSK";
-      const workLoc = getWorkLocationText(item);
+      const locNote = getLocationNote(item);
+      const workLoc = getOriginText(item) + (locNote ? ' (위치 ' + locNote + ')' : '');
       const customerLine = [item.customer || "-", item.manager || "-"].join(" · ");
       const modeLabel = getModeLabel(item);
       const modeClass = getModeClass(item);
@@ -1399,6 +1658,31 @@
             ${alertLine}
           </div>
           <span class="arrow">⌄</span>
+        </div>
+      `;
+    }
+
+    function renderItemSummary(item) {
+      if (!isNewTheme()) return renderItemSummaryOld(item);
+      const corpLabel = item.corp === "PSK Holdings" ? "PSKH" : "PSK";
+      const workLoc = getOriginText(item);
+      const locNote = getLocationNote(item);
+      const modeLabel = getModeLabel(item);
+      const toneClass = getModeClass(item).replace('mode-', 'tone-');
+      const routeParts = [`${workLoc || '-'} → ${item.customer || '-'}`];
+      if (locNote) routeParts.push('위치 ' + locNote);
+      if (item.manager) routeParts.push('담당 ' + item.manager);
+      const changed = item.redAlert === 'Y' ? '<span class="row-a-changed">변경됨</span>' : '';
+      return `
+        <div class="row-a">
+          <div class="row-a-time">${esc(item.loadTime || '-')}</div>
+          <div class="row-a-main">
+            <div class="row-a-meta"><span>${esc(item.wo || '-')}</span><span>${esc(corpLabel)}</span>${changed}</div>
+            <div class="row-a-model">${esc(item.model || '-')}</div>
+            <div class="row-a-route">${esc(routeParts.join(' · '))}</div>
+          </div>
+          <div class="row-a-type ${toneClass}">${esc(modeLabel)}</div>
+          <span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg></span>
         </div>
       `;
     }
@@ -1610,10 +1894,10 @@
     }
 
     function getReportColumns(corp) {
-      const base = [
+      let base = [
         { key: "depart", label: "출발지" },
-        { key: "shipType", label: "구분" },
-        { key: "__transferType", label: "이관 구분" },
+        { key: "shipType", label: "구분", cls: "col-type" },
+        { key: "__transferType", label: "이관 구분", oldOnly: true },
         { key: "shipDateText", label: "출하일", cls: "col-date" },
         { key: "loadTime", label: "상차시간" },
         { key: "unloadTime", label: "하차시간" },
@@ -1634,6 +1918,7 @@
         { key: "manager", label: "담당자" },
         { key: "inv", label: "INV", cls: "col-inv" }
       );
+      if (isNewTheme()) base = base.filter(c => !c.oldOnly);
       if (!Array.isArray(displayColumns) || !displayColumns.length) return base;
       const visible = new Set(displayColumns);
       const filtered = base.filter(c => visible.has(c.key));
@@ -1746,7 +2031,11 @@
           if (c.key === "exportInfo" && item.shipType === "이관") cls += "";
           if (c.key === "inv" && item.invGreen === "Y") cls += (cls ? " " : "") + "has-inv";
 
-          if (c.key === "__transferType") {
+          if (c.key === "shipType" && isNewTheme()) {
+            const typeLabel = getTransferLabel(item);
+            const toneClass = typeLabel === '이관 2' ? 'tone-transfer2' : typeLabel === '이관 1' ? 'tone-transfer1' : 'tone-domestic';
+            body += `<td class="col-type"><span class="type-dot ${esc(toneClass)}">${esc(getTransferLabel(item) || item.shipType || "-")}</span></td>`;
+          } else if (c.key === "__transferType") {
             const transferClass = transferLabel === "이관 2" ? "col-transfer2" : transferLabel === "이관 1" ? "col-transfer1" : "";
             body += `<td class="${esc(transferClass)}">${esc(transferLabel || "-")}</td>`;
           } else if (c.key === dateKey) {
@@ -1775,7 +2064,7 @@
     }
 
     // 카드 머리에 따로 보여주거나 그룹/날짜 제목으로 이미 보이는 항목은 본문에서 제외
-    const CARD_HEAD_KEYS = new Set(["loadTime", "wo", "model", "__transferType", "shipDateText", "depart"]);
+    const CARD_HEAD_KEYS = new Set(["loadTime", "wo", "model", "shipType", "__transferType", "shipDateText", "depart"]);
 
     function buildMobileReportCards(rows, corp, groupName) {
       const cols = getReportColumns(corp);
@@ -1796,9 +2085,11 @@
           const transferClass = transfer === '이관 2' ? 'transfer2' : transfer === '이관 1' ? 'transfer1' : 'normal';
           const badge = visible.has('__transferType') || visible.has('shipType')
             ? `<span class="mobile-report-transfer ${transferClass}">${esc(transfer || getModeLabel(item))}</span>` : '';
-          const workLoc = getWorkLocationText(item);
+          const workLoc = getOriginText(item);
+          const locNote = getLocationNote(item);
           const fields = [];
           if (visible.has('depart') && workLoc && workLoc !== groupName) fields.push(['출발지', workLoc, '']);
+          if (visible.has('depart') && locNote) fields.push(['위치', locNote, '']);
           bodyCols.forEach(c => {
             const cls = c.key === 'inv' && item.invGreen === 'Y' ? 'has-inv' : '';
             fields.push([c.label, showVal(item[c.key]), cls]);
@@ -2155,7 +2446,7 @@
         return `
           <article class="wo-history-card js-wo-history" data-history-idx="${idx}">
             <div class="wo-history-card-head"><div class="wo-history-card-main">${esc(item.shipDate || '-')} · ${esc(item.model || '-')}</div><span class="wo-history-badge">${esc(String(group.appearanceCount || 0))}회 기록</span></div>
-            <div class="wo-history-card-sub">기록 기간 ${esc(toKstFullDisplay(group.firstSeenAt))} ~ ${esc(toKstFullDisplay(group.lastSeenAt))}<br>법인 ${esc(item.corp || '-')} · 출발지 ${esc(getWorkLocationText(item))} · ${esc(getModeLabel(item))} · S/N ${esc(item.sn || '-')} · 위치 ${esc(item.locationText || '-')}</div>
+            <div class="wo-history-card-sub">기록 기간 ${esc(toKstFullDisplay(group.firstSeenAt))} ~ ${esc(toKstFullDisplay(group.lastSeenAt))}<br>법인 ${esc(item.corp || '-')} · 출발지 ${esc(getOriginText(item))} · ${esc(getModeLabel(item))} · S/N ${esc(item.sn || '-')} · 위치 ${esc(item.locationText || '-')}</div>
           </article>`;
       }).join('') : '<div class="empty">저장된 업로드 이력에서 해당 W/O를 찾지 못했습니다.</div>';
 
@@ -2261,7 +2552,9 @@
         const username = user.username || "";
         const userId = user.id || user.user_id || user.userId || username || "";
         const shipmentScopes = Array.isArray(user.shipment_scopes) ? user.shipment_scopes : (Array.isArray(user.shipmentScopes) ? user.shipmentScopes : []);
-        const shipmentScopesText = String(role).toLowerCase() === "admin" ? "전체(ADMIN)" : (shipmentScopes.length ? shipmentScopes.join(", ") : "미설정(전체 허용)");
+        const shipmentRules = Array.isArray(user.shipment_rules) ? user.shipment_rules : [];
+        const scopeTexts = shipmentScopes.concat(shipmentRules.map(r => '[규칙] ' + r));
+        const shipmentScopesText = String(role).toLowerCase() === "admin" ? "전체(ADMIN)" : (scopeTexts.length ? scopeTexts.join(", ") : "미설정(전체 허용)");
         const currentUserId = currentUser ? (currentUser.id || currentUser.user_id || currentUser.userId || currentUser.username || "") : "";
         const isSelf = currentUser && String(currentUserId) === String(userId);
         const selfProtectDisabled = isSelf ? ' disabled' : '';
@@ -2451,10 +2744,38 @@
           FIXED_SHIPMENT_SCOPE_OPTIONS,
           Array.isArray(optionPayload.items) ? optionPayload.items : []
         ).filter(Boolean))).sort();
+        const moveTypes = Array.isArray(scopePayload.moveTypes) && scopePayload.moveTypes.length ? scopePayload.moveTypes : ['이관2', '이관1', '출하'];
+        const moveTypeLabel = t => t === '이관2' ? '이관 2' : t === '이관1' ? '이관 1' : t;
+        let rules = (Array.isArray(scopePayload.rules) ? scopePayload.rules : []).map(r => ({ move_type: r.move_type, origin: r.origin || '' }));
+        const renderRules = () => {
+          const box = $('shipmentRuleList');
+          if (!box) return;
+          box.innerHTML = rules.length
+            ? rules.map((r, i) => '<div class="rule-item"><span>' + esc(moveTypeLabel(r.move_type)) + ' / 출발지 ' + esc(r.origin || '전체') + '</span><button class="notify-btn secondary js-rule-del" data-idx="' + i + '" type="button">삭제</button></div>').join('')
+            : '<div class="rule-empty">등록된 규칙이 없습니다.</div>';
+          box.querySelectorAll('.js-rule-del').forEach(b => b.addEventListener('click', () => { rules.splice(+b.dataset.idx, 1); renderRules(); }));
+        };
         shipmentScopeModalBody.innerHTML =
           '<div class="scope-modal-desc">조회 권한은 ADMIN만 설정할 수 있습니다. PSK HQ, 2사업장, 용인, 평택, K-FAB은 항상 선택 후보에 표시되지만 자동 선택되지는 않습니다. 권한이 미설정된 계정은 현재 정책상 전체 조회가 허용되며, 필요한 대상만 선택해 저장하면 즉시 제한됩니다.</div>' +
           '<div class="scope-chip-grid">' + options.map(name => '<label class="scope-chip"><input class="js-shipment-scope" type="checkbox" value="' + esc(name) + '" ' + (selected.has(name) ? 'checked' : '') + '><span>' + esc(name) + '</span></label>').join('') + '</div>' +
+          '<section class="rule-section">' +
+          '<div class="rule-title">이동유형 규칙</div>' +
+          '<div class="rule-desc">이동유형과 출발지를 짝으로 등록합니다. 위의 출발지 권한 또는 아래 규칙 중 하나라도 맞으면 조회됩니다. 예) 이관 2 / 전체 + 출하 / 용인 → 이관 2는 모두, 출하는 용인 출발만 조회.</div>' +
+          '<div class="rule-form">' +
+          '<select id="ruleMoveType" class="rule-select" aria-label="이동유형">' + moveTypes.map(t => '<option value="' + esc(t) + '">' + esc(moveTypeLabel(t)) + '</option>').join('') + '</select>' +
+          '<select id="ruleOrigin" class="rule-select" aria-label="출발지"><option value="">출발지 전체</option>' + options.map(name => '<option value="' + esc(name) + '">' + esc(name) + '</option>').join('') + '</select>' +
+          '<button id="ruleAddBtn" class="notify-btn secondary" type="button">규칙 추가</button>' +
+          '</div><div id="shipmentRuleList" class="rule-list"></div></section>' +
           '<div class="scope-actions"><button id="shipmentScopeSaveBtn" class="scope-btn" type="button">저장</button></div><div id="shipmentScopeMsg" class="scope-msg"></div>';
+        renderRules();
+        const ruleAddBtn = $('ruleAddBtn');
+        if (ruleAddBtn) ruleAddBtn.addEventListener('click', () => {
+          const move_type = ($('ruleMoveType') || {}).value || '';
+          const origin = ($('ruleOrigin') || {}).value || '';
+          if (!move_type) return;
+          if (!rules.some(r => r.move_type === move_type && (r.origin || '') === origin)) rules.push({ move_type, origin });
+          renderRules();
+        });
         const saveBtn = $('shipmentScopeSaveBtn');
         if (saveBtn) saveBtn.addEventListener('click', async () => {
           const msg = $('shipmentScopeMsg');
@@ -2463,7 +2784,7 @@
             saveBtn.disabled = true;
             if (msg) { msg.style.color = '#64748b'; msg.textContent = '저장 중...'; }
             const result = await apiRequest('/api/admin/users/' + encodeURIComponent(userId) + '/shipment-scopes', {
-              method: 'PUT', withJson: true, body: JSON.stringify({ scopes })
+              method: 'PUT', withJson: true, body: JSON.stringify({ scopes, rules })
             }, true);
             if (msg) { msg.style.color = '#15803d'; msg.textContent = result.message || '저장되었습니다.'; }
             await openAdminUserManager();
@@ -2902,6 +3223,7 @@
       html += '<button class="user-menu-item" id="menuChangePassword" type="button">비밀번호 변경</button>';
       html += '<button class="user-menu-item" id="menuMyNotify" type="button">내 알림 설정</button>';
       html += '<button class="user-menu-item" id="menuColumnPref" type="button">표시 항목 설정</button>';
+      html += '<button class="user-menu-item" id="menuThemeToggle" type="button">' + (isNewTheme() ? '이전 디자인으로 보기' : '새 디자인으로 보기') + '</button>';
       html += '<div class="user-menu-divider"></div>';
       html += '<div class="user-menu-group-title">안내</div>';
       html += '<button class="user-menu-item" id="menuNotices" type="button">공지사항</button>';
@@ -2914,10 +3236,22 @@
         html += '<button class="user-menu-item" id="menuAdminChangeRequests" type="button">수정/삭제 요청 관리</button>';
       }
       html += '</div></div>';
+      html += '<button class="logout-btn" id="themeToggleBtn" type="button">' + (isNewTheme() ? '이전 디자인' : '새 디자인 보기') + '</button>';
       html += '<button class="logout-btn" id="logoutBtn" type="button">로그아웃</button>';
       headerUser.innerHTML = html;
 
       const logoutBtn = $('logoutBtn');
+      const toggleTheme = () => {
+        uiTheme = isNewTheme() ? 'old' : 'new';
+        try { localStorage.setItem(UI_THEME_STORAGE_KEY, uiTheme); } catch (e) {}
+        applyUiTheme();
+        renderHeaderUser();
+        renderAll();
+      };
+      const themeToggleBtn = $('themeToggleBtn');
+      const menuThemeToggle = $('menuThemeToggle');
+      if (themeToggleBtn) themeToggleBtn.addEventListener('click', toggleTheme);
+      if (menuThemeToggle) menuThemeToggle.addEventListener('click', toggleTheme);
       const userMenuToggle = $('userMenuToggle');
       const userMenuPanel = $('userMenuPanel');
       const menuChangePassword = $('menuChangePassword');
